@@ -40,5 +40,18 @@ Small updates and functionality changes to makes the site smoother and nicer
 - Github
 - Figma
 
+## How to run
+This is a static HTML/CSS/JavaScript site, so there is nothing to install or build.
+
+1. Clone the repo:
+   ```
+   git clone https://github.com/j4mila/UIC-Bowling-Alley.git
+   cd UIC-Bowling-Alley
+   ```
+2. Open `index.html` in your browser (on macOS: `open index.html`).
+   - Or serve it locally: `python3 -m http.server 8000`, then visit http://localhost:8000.
+   - Or use the VS Code "Live Server" extension.
+3. If `index.html` doesn't show the main page, open `homepage.html`.
+
 ## Try it out
  www.figma.com
