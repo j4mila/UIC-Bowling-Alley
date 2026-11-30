@@ -34,6 +34,7 @@
 
     <script>
         const PRICE_PER_PAIR = 4.00;
+        let rentShoes = false;
 
         function selectOption(choice, button) {
             const message = document.getElementById('message');
@@ -42,12 +43,12 @@
             const totalAmount = document.getElementById('totalAmount');
             const continueButton = document.getElementById('continueButton');
 
-            document.querySelectorAll('.button-container .btn').forEach(btn => btn.classList.remove('active'));
-
-            // Highlight the selected button
-            button.classList.add('active');
-
-            continueButton.style.display = 'block';
+            if (choice !== 'continue') {
+                rentShoes = choice === 'yes';
+                document.querySelectorAll('.button-container .btn').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                continueButton.style.display = 'block';
+            }
 
             if (choice === 'yes') {
                 message.textContent = "You have selected to rent bowling shoes.";
@@ -74,7 +75,6 @@
                 quantity.style.display = 'none';
                 totalAmount.textContent = '';
             } else if (choice === 'continue') {
-                const rentShoes = document.querySelector('.button-container .btn.active').textContent === 'Yes';
                 const pairs = rentShoes ? parseInt(shoeCountSelect.value) : 0;
                 sessionStorage.setItem('shoePairs', pairs);
                 sessionStorage.setItem('shoeTotal', (pairs * PRICE_PER_PAIR).toFixed(2));
