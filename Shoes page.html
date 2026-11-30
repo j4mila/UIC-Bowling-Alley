@@ -33,6 +33,8 @@
     </div>
 
     <script>
+        const PRICE_PER_PAIR = 4.00;
+
         function selectOption(choice, button) {
             const message = document.getElementById('message');
             const quantity = document.getElementById('quantity');
@@ -62,13 +64,8 @@
                     shoeCountSelect.appendChild(option);
                 }
 
-                // Add event listener for the shoe count dropdown
-                shoeCountSelect.addEventListener('change', function() {
-                    const count = parseInt(this.value);
-                    const pricePerPair = 7.00; // Price per pair
-                    const total = count * pricePerPair;
-                    totalAmount.textContent = `Total Amount: $${total}.00`;
-                });
+                shoeCountSelect.onchange = showShoeTotal;
+                showShoeTotal();
 
             } else if (choice === 'no') {
                 message.textContent = "You have decided not to rent bowling shoes.";
@@ -77,8 +74,18 @@
                 quantity.style.display = 'none';
                 totalAmount.textContent = '';
             } else if (choice === 'continue') {
+                const rentShoes = document.querySelector('.button-container .btn.active').textContent === 'Yes';
+                const pairs = rentShoes ? parseInt(shoeCountSelect.value) : 0;
+                sessionStorage.setItem('shoePairs', pairs);
+                sessionStorage.setItem('shoeTotal', (pairs * PRICE_PER_PAIR).toFixed(2));
                 window.location.href = "finalPayment.html";
             }
+        }
+
+        function showShoeTotal() {
+            const pairs = parseInt(document.getElementById('shoeCount').value);
+            document.getElementById('totalAmount').textContent =
+                `Total Amount: $${(pairs * PRICE_PER_PAIR).toFixed(2)}`;
         }
     </script>
 </body>

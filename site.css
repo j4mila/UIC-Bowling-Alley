@@ -232,3 +232,60 @@ body.payment {
     background-color: rgb(238, 30, 30);
     color: white;
 }
+
+.order-summary {
+    margin-bottom: 16px;
+}
+
+.order-summary table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.order-summary td {
+    padding: 6px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.order-summary td:last-child {
+    text-align: right;
+    font-weight: bold;
+}
+
+.total {
+    margin: 12px 0 0;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.error {
+    min-height: 20px;
+    margin: 12px 0 0;
+    color: #c00000;
+    font-weight: bold;
+}
+
+.demo-note {
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: #666;
+    text-align: center;
+}
+
+.confirm-number {
+    font-size: 22px;
+    font-weight: bold;
+    color: green;
+}
+
+.home-link {
+    display: block;
+    margin-top: 24px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: rgb(65, 223, 223);
+    color: black;
+    text-align: center;
+    text-decoration: none;
+}

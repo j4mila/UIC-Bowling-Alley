@@ -74,6 +74,10 @@
             document.getElementById("continue-btn").style.display = "block";
         }
         function continueAction() {
+            const hours = document.querySelector('.button-container .btn.active').textContent;
+            const guests = document.querySelector('#numOfGuest select').selectedOptions[0].textContent.trim();
+            sessionStorage.setItem('duration', hours);
+            sessionStorage.setItem('guests', guests);
             window.location.href = "Shoes page.html";
         } 
     </script>

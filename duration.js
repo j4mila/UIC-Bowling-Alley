@@ -40,6 +40,7 @@ document.addEventListener('DOMContentLoaded', function(){
                 daysContainer.querySelectorAll('div').forEach(cell => cell.classList.remove('selected'));
                 dayDiv.classList.add('selected');
                 selectedDateMessage.textContent = `The date selected is ${month + 1}/${day}/${year}`;
+                sessionStorage.setItem('date', `${month + 1}/${day}/${year}`);
                 console.log(`Selected date: ${months[month]} ${day}, ${year}`);
             });
             daysContainer.appendChild(dayDiv);
