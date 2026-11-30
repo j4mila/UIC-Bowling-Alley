@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 
     let curreentDate = new Date();
+    curreentDate.setDate(1); // avoids month overflow when stepping from the 31st
     let today = new Date();
 
 
@@ -29,16 +30,29 @@ document.addEventListener('DOMContentLoaded', function(){
         daysContainer.innerHTML = '';
 
 
+        // Blank cells so day 1 lands under the right weekday
+        for (let i=0; i<firstDay; i++) {
+            const blank = document.createElement('span');
+            blank.className = 'blank';
+            daysContainer.appendChild(blank);
+        }
+
         // Current month's dates
         for (let day=1; day<=lastDay; day++) {
-            const dayDiv = document.createElement('div');
+            const dayDiv = document.createElement('button');
+            dayDiv.type = 'button';
             dayDiv.textContent = day;
+            dayDiv.setAttribute('aria-pressed', 'false');
             if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
                 dayDiv.classList.add('today');
             }
             dayDiv.addEventListener('click', function(){
-                daysContainer.querySelectorAll('div').forEach(cell => cell.classList.remove('selected'));
+                daysContainer.querySelectorAll('button').forEach(cell => {
+                    cell.classList.remove('selected');
+                    cell.setAttribute('aria-pressed', 'false');
+                });
                 dayDiv.classList.add('selected');
+                dayDiv.setAttribute('aria-pressed', 'true');
                 selectedDateMessage.textContent = `The date selected is ${month + 1}/${day}/${year}`;
                 sessionStorage.setItem('date', `${month + 1}/${day}/${year}`);
                 console.log(`Selected date: ${months[month]} ${day}, ${year}`);

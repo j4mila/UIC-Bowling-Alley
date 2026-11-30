@@ -3,20 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fuel With Flames</title>
+    <title>Fuel with Flames | Millennium Lanes</title>
     <link rel="stylesheet" href="site.css">
 </head>
-<body class="payment" data-pay="flames">
-    <div class="payment-card">
-        <h1>Fuel With Flames</h1>
-        <div id="order-summary" class="order-summary"></div>
-        <form id="payment-form" novalidate>
-            <input type="text" id="userName" name="userName" placeholder="Enter UIN" inputmode="numeric" maxlength="9" autocomplete="off">
-            <p id="payment-error" class="error" role="alert"></p>
-            <button type="submit" class="submit-btn">PAY</button>
-        </form>
-        <p class="demo-note">Demo only. No real payment is processed.</p>
-    </div>
+<body data-pay="flames">
+    <header class="site-header">
+        <a class="brand" href="homepage.html"><img src="UIC.png" alt="University of Illinois Chicago, home"></a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="Duration Page.html">Reserve</a>
+            <a href="DiningAndRestaurant.html" aria-current="page">Dining</a>
+        </nav>
+    </header>
+
+    <main class="shell narrow">
+        <a class="back" href="FForcard.html">&larr; Payment type</a>
+        <section class="page-title">
+            <h1>Fuel with <em>Flames</em></h1>
+            <p>Pay with Flames Fare using your UIN.</p>
+        </section>
+
+        <section class="card summary">
+            <h2>Order summary</h2>
+            <div id="order-summary"></div>
+        </section>
+
+        <section class="card" style="margin-top: 24px">
+            <form id="payment-form" novalidate>
+                <label for="userName">UIN</label>
+                <input type="text" id="userName" name="userName" placeholder="Enter UIN" inputmode="numeric" maxlength="9" autocomplete="off">
+                <p id="payment-error" class="error" role="alert"></p>
+                <button type="submit" class="btn primary block">Pay now</button>
+            </form>
+            <p class="demo-note">Demo only. No real payment is processed.</p>
+        </section>
+    </main>
+
     <script src="payment.js"></script>
 </body>
 </html>

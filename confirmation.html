@@ -3,18 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reservation Confirmed</title>
+    <title>Confirmed | Millennium Lanes</title>
     <link rel="stylesheet" href="site.css">
 </head>
-<body class="payment">
-    <div class="payment-card confirmation">
-        <h1>Reservation Confirmed!</h1>
-        <p id="confirm-number" class="confirm-number"></p>
-        <div id="order-summary" class="order-summary"></div>
-        <p id="confirm-payment"></p>
-        <p class="demo-note">Demo only. No real payment was processed.</p>
-        <a href="homepage.html" class="submit-btn home-link" id="home-link">Back to home</a>
-    </div>
+<body>
+    <header class="site-header">
+        <a class="brand" href="homepage.html"><img src="UIC.png" alt="University of Illinois Chicago, home"></a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="Duration Page.html">Reserve</a>
+            <a href="DiningAndRestaurant.html">Dining</a>
+        </nav>
+    </header>
+
+    <main class="shell narrow">
+        <ol class="steps" aria-label="Reservation progress">
+            <li class="done"><span>Reserve</span></li>
+            <li class="done"><span>Shoes</span></li>
+            <li class="done"><span>Payment</span></li>
+            <li class="done"><span>Confirmed</span></li>
+        </ol>
+
+        <section class="card confirm">
+            <div class="sticker" aria-hidden="true">Strike!</div>
+            <div class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+            <h1>Reservation <em>confirmed!</em></h1>
+            <p id="confirm-number" class="confirm-number"></p>
+            <div id="order-summary" class="summary"></div>
+            <p id="confirm-payment" class="confirm-payment"></p>
+            <a href="homepage.html" class="btn primary block" id="home-link">Back to home</a>
+            <p class="demo-note">Demo only. No real payment was processed.</p>
+        </section>
+    </main>
+
     <script src="payment.js"></script>
     <script>
         const payment = JSON.parse(sessionStorage.getItem('payment') || 'null');

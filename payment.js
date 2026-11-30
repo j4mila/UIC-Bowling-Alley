@@ -28,7 +28,7 @@ function renderSummary(container) {
         ? rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')
         : '<tr><td colspan="2">No reservation details yet.</td></tr>';
     container.innerHTML =
-        `<table>${body}</table><p class="total">Total due: $${order.shoeTotal.toFixed(2)}</p>`;
+        `<table>${body}</table><p class="total"><span>Total due</span><span>$${order.shoeTotal.toFixed(2)}</span></p>`;
 }
 
 function showError(message) {
@@ -78,7 +78,7 @@ function setupFlamesForm() {
         event.preventDefault();
         const uin = document.getElementById('userName').value.trim();
         if (!/^\d{9}$/.test(uin)) return showError('UIN must be 9 digits.');
-        finishPayment('Flames Card', `UIN ending in ${uin.slice(-3)}`);
+        finishPayment('Flames Fare', `UIN ending in ${uin.slice(-3)}`);
     });
 }
 
