@@ -1,63 +1,40 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-    <Title>UIC Bowling Alley Payment</Title>
-    <meta charset ="utf-8" id="charset">
-    <meta name="viewport" content="width=device-width,initial-scale=1" id="viewport">
-    <style>
-        .image-container1 {
-            position: absolute;
-            top: 3%;
-            left: 20%;
-
-
-        }
-        .image-container2 {
-            position: absolute;
-            top: 1%;
-            left: 30%;
-        }
-        .image-container3 {
-            position: absolute;
-            top: 3%;
-            left: 40%;
-        }
-        .image-container4 {
-            position: absolute;
-            top: 1.7%;
-            left: 47%;
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UIC Bowling Alley Payment</title>
+    <link rel="stylesheet" href="site.css">
 </head>
-<body>
-    <h1>Payment</h1>
-    <h3>CARDHOLDER'S NAME</h3>
-    <input type="text" id="userName" required name="userName" placeholder="Enter name on the card">
-    <br>
-    <h3>CARD NUMBER</h3>
-    <input type="text" id="userName" required name="userName" placeholder="---- ---- ---- ----">
-    <br>
-    <h3>Expiry Date</h3>
-    <input type="text" id="userName" required name="userName" placeholder="Mm/yyyy">
-    <br>
-    <h3>CVV</h3>
-    <input type="text" id="userName" required name="userName" placeholder="Code">
-    <br>
-    <br>
-    <button style="background-color: rgb(65, 223, 223); color:black; border-radius: 5px;">ENTER</button>
-    <div class="image-container1">
-        <img src="https://static-00.iconduck.com/assets.00/visa-icon-2048x1286-fhy0jwfc.png" width="60" height="40">
-       
-    </div>
-    <div class="image-container2">
-        <img src="https://i.pinimg.com/originals/dc/aa/7f/dcaa7faba74f565af7efbf1135c2e144.png" width="70" height="70">
-    </div>
-    <div class="image-container3">
-        <img src="https://th.bing.com/th/id/OIP._BN0_WvftEazqkDx3BXUQAHaEv?w=310&h=199&c=7&r=0&o=5&pid=1.7" width="60" height="40">
-    </div>
-    <div class="image-container4">
-        <img src="https://iconape.com/wp-content/uploads/1/12/Apple-Pay-Logo-0%D9%A4.png" width="130" height="63">
-    </div>
+<body class="payment" data-pay="card">
+    <div class="payment-card">
+        <h1>Payment</h1>
+        <div id="order-summary" class="order-summary"></div>
+        <div class="card-logos">
+            <img src="https://static-00.iconduck.com/assets.00/visa-icon-2048x1286-fhy0jwfc.png" alt="Visa">
+            <img src="https://i.pinimg.com/originals/dc/aa/7f/dcaa7faba74f565af7efbf1135c2e144.png" alt="Chase">
+            <img src="https://th.bing.com/th/id/OIP._BN0_WvftEazqkDx3BXUQAHaEv?w=310&h=199&c=7&r=0&o=5&pid=1.7" alt="Discover">
+            <img src="https://iconape.com/wp-content/uploads/1/12/Apple-Pay-Logo-0%D9%A4.png" alt="Apple Pay">
+        </div>
 
+        <form id="payment-form" novalidate>
+            <h3>CARDHOLDER'S NAME</h3>
+            <input type="text" id="cardName" name="cardName" placeholder="Enter name on the card" autocomplete="off">
 
-   
+            <h3>CARD NUMBER</h3>
+            <input type="text" id="cardNumber" name="cardNumber" placeholder="---- ---- ---- ----" inputmode="numeric" autocomplete="off">
+
+            <h3>Expiry Date</h3>
+            <input type="text" id="expiry" name="expiry" placeholder="Mm/yyyy" autocomplete="off">
+
+            <h3>CVV</h3>
+            <input type="password" id="cvv" name="cvv" placeholder="Code" inputmode="numeric" maxlength="4" autocomplete="off">
+
+            <p id="payment-error" class="error" role="alert"></p>
+            <button type="submit" class="submit-btn">ENTER</button>
+        </form>
+        <p class="demo-note">Demo only. No real payment is processed.</p>
+    </div>
+    <script src="payment.js"></script>
 </body>
+</html>

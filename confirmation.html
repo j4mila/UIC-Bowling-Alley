@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation Confirmed</title>
+    <link rel="stylesheet" href="site.css">
+</head>
+<body class="payment">
+    <div class="payment-card confirmation">
+        <h1>Reservation Confirmed!</h1>
+        <p id="confirm-number" class="confirm-number"></p>
+        <div id="order-summary" class="order-summary"></div>
+        <p id="confirm-payment"></p>
+        <p class="demo-note">Demo only. No real payment was processed.</p>
+        <a href="homepage.html" class="submit-btn home-link" id="home-link">Back to home</a>
+    </div>
+    <script src="payment.js"></script>
+    <script>
+        const payment = JSON.parse(sessionStorage.getItem('payment') || 'null');
+        document.getElementById('confirm-number').textContent =
+            'Confirmation #' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        document.getElementById('confirm-payment').textContent =
+            payment ? `Paid with ${payment.method} (${payment.detail}).` : '';
+        document.getElementById('home-link').addEventListener('click', () => sessionStorage.clear());
+    </script>
+</body>
+</html>

@@ -1,62 +1,67 @@
-body{
-    background: url('introbackground.png');
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 48px;
+    background: url('introbackground.png') no-repeat center center fixed;
     background-size: cover;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
-#uiclogo{
-    background: url('uic.png');
-    background-size: 100px;
+
+#uiclogo {
+    width: 220px;
+    height: 40px;
+    background-position: left center;
+    background: url('UIC.png') no-repeat;
+    background-size: contain;
 }
+
 #head {
-    font-size: 65px;
+    margin: 0;
+    font-size: clamp(32px, 6vw, 65px);
     text-align: center;
-    color:red;
-    font-family: "Franklin Gothic Medium";
-    
-
-}
-.info h1, .info h2, .info h3, .info h4, .info h5{
-    font-size: 50px;
-    position: relative;
-    left: 150px;
-    top: 50px;
-    color: white;
-    font-family: "Courier";
-    display: block;  /* Ensures each element takes full width */
-    margin: 0;       /* Removes any unwanted spacing */
-    padding: 2px 0;  /* Adds a little spacing */
-}
-.btn1 {
-    background-color: navy; 
-    border: 15px;
-    border-radius: 40px;
-    color: white;
-    padding: 30px 50px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 30px;
-    position: relative;
-    left: 400px;
-    top: 100px;
-}
-.btn1:hover {
-    background-color: red;
-}
-.btn2 {
-    background-color: navy; 
-    border: 15px;
-    border-radius: 40px;
-    color: white;
-    padding: 30px 50px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 30px;
-    position: relative;
-    left: 700px;
-    top: 100px;
+    color: red;
+    font-family: "Franklin Gothic Medium", Arial, sans-serif;
 }
 
-.btn2:hover {
+.info {
+    align-self: flex-start;
+    padding: 16px 28px;
+    border-radius: 20px;
+    background-color: rgba(0, 0, 0, 0.55);
+    color: white;
+    font-family: "Courier", monospace;
+}
+
+.info h1, .info h2, .info h3, .info h4, .info h5 {
+    margin: 0;
+    padding: 2px 0;
+    font-size: clamp(22px, 3.5vw, 40px);
+    color: white;
+}
+
+#reserveBtn {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: auto;
+}
+
+.btn1, .btn2 {
+    padding: 24px 48px;
+    border: none;
+    border-radius: 40px;
+    background-color: navy;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.btn1:hover, .btn2:hover {
     background-color: red;
 }
