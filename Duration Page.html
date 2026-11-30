@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">   
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations</title>
     <link rel="stylesheet" href="duration.css">
 </head>
 <body>
     <script src="duration.js"></script>
-    
-    <div id = "dateSelection">
+
+    <div class="page">
+    <div id="dateSelection" class="card">
         <h1>DATE</h1>
         <p> 1. Choose A Date:</p>
         <div class="calender">
             <div class="header">
-                <div id="prev" class="btn"><i class="fa-solid fa-arrow-left"></i>
-                </div>
+                <div id="prev" class="nav-btn">&#8249;</div>
                 <div id="month-year"></div>
-                <div id="next" class="btn"><i class="fa-solid fa-arrow-right"></i>
-                </div>
+                <div id="next" class="nav-btn">&#8250;</div>
             </div>
             <div class="weekdays">
                 <div>Sun</div>
@@ -26,14 +28,14 @@
                 <div>Fri</div>
                 <div>Sat</div>
             </div>
-            <div class ="days" id="days"></div>
+            <div class="days" id="days"></div>
         </div>
+        <p id="selected-date-message"></p>
     </div>
-    <div>
-        <div id = "numOfGuest">
+
+    <div id="numOfGuest" class="card">
             <h1>GUESTS</h1>
             <p>Number of Guests:</p>
-            <p > Choose Guest amount?</p>
             <select>
                 <option value = "option1">  </option>
                 <option value = "option2"> 1 </option>
@@ -49,11 +51,9 @@
                 <option value = "option12"> 11 </option>
                 <option value = "option13"> 12 </option>
         </select>
-        </div>
-       
     </div>
 
-        <div class="container">
+    <div class="card">
         <h1>RESERVATIONS</h1>
         <label>Select the duration of your reservation</label>
         <div class="button-container">
@@ -63,10 +63,11 @@
         <p id="message"></p>
         <button id="continue-btn" onclick="continueAction()">Continue</button>
     </div>
+    </div>
     <script>
         function selectTime(hours, button) {
             // document.getElementById("message").textContent = `You have selected ${hours} hour${hours > 1 ? 's' : ''}.`;
-            document.querySelectorAll('.btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.button-container .btn').forEach(btn => btn.classList.remove('active'));
             // Button activation
             button.classList.add('active');
             // Show the Continue button

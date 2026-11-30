@@ -1,211 +1,143 @@
-/*body {
-/* Background 
-    display: flex;
-    justify-content: center;
-    height: 100vh;
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: url('PLAY_Bowling.png');
-    background-size: cover;
-}*/
-.container1 {
-    background-color: black;
-    border-radius: 30%;
-    width: 320px;
-    height: 320px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin: 200px 0;
-    margin-left: 600px;
-    text-align: center;
-}
-h1, p, label {
-    color: white;
-    margin: 5px 0;
-}
-.button-container {
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    margin-top: 15px;
-}
-.btn {
-   font-size: 20px;
-    background-color: lightgrey;
-    color: black;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-.btn:hover {
-    background-color: darkred;
-    color: white;
-}
-.btn.active {
-    background-color: darkred;
-    color: white;
-}
-#continue-btn {
-    display: none;
-    font-size: 20px;
-    background-color: lightgrey;
-    color: black;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-#continue-btn:hover {
-    background-color: darkred;
-    color: white;
+* {
+    box-sizing: border-box;
 }
 
 body {
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
+    padding: 24px;
     font-family: Arial, sans-serif;
+    color: white;
     background: url('PLAY_Bowling.png') no-repeat center center fixed;
     background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-.container {
-    /*text-align: center;
-    background-color: black;
-    opacity: .6;
-    padding: 30px;
-    border-radius: 50%;
-    width: 300px;
-    height: 300px;
+
+.page {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.card {
+    flex: 1 1 320px;
+    max-width: 380px;
+    padding: 28px;
+    border-radius: 28px;
+    background-color: rgba(0, 0, 0, 0.65);
+    box-shadow: 0 0 30px #222222;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);*/
-    background-color: black;
-    opacity: .6;
-    border-radius: 30%;
-    margin-bottom: 50px;
-    width: 320 px;
-    height: 320px;
-    display: flex;
-    position: center;
-    right: 400;
-    top: 450px;
+    justify-content: center;
+    text-align: center;
 }
+
 h1 {
+    margin: 0 0 12px;
     color: white;
+    letter-spacing: 1px;
 }
-/* Text */
+
 p, label {
     color: white;
+    margin: 6px 0;
 }
+
 .button-container {
     display: flex;
     justify-content: center;
-    gap: 10px; /* Space between buttons */
-    margin-top: 10px;
+    gap: 12px;
+    margin: 16px 0;
 }
-/* Default button style */
-.btn {
-    font-size: 20px;
-    background-color: lightgrey; /* Default grey */
-    color: black;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-.btn:hover {
-    color: white;
-    background-color: darkred;
-}
-/* Active (selected) button style */
-.btn.active {
-    background-color: darkred; /* Selected button turns dark red */
-    color: white;
-}
-/* Quantity Options */
-.quantity {
-    display: none;
-    margin-top: 15px;
-}
+
+.btn,
+#continue-btn,
 #continueButton {
-    display: none;
-    margin-top: 10px;
+    padding: 12px 24px;
     font-size: 20px;
     background-color: lightgrey;
     color: black;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
+    transition: background-color 0.3s;
 }
-#continueButton:hover {
+
+.btn:hover,
+#continue-btn:hover,
+#continueButton:hover,
+.btn.active {
     background-color: darkred;
     color: white;
 }
 
-body {
-    font-family: Ariel, sans-serif;
+#continue-btn,
+#continueButton {
+    display: none;
+    margin-top: 12px;
 }
 
-
-
-#dateSelection {
-    margin-left: 50px;
-    display: grid;
-    height: 400px;
-    float: left;
-    width: 45%;
-    position: relative;
-    right: -60 px;
-    top: 100px;
+select {
+    margin-top: 8px;
+    padding: 8px 12px;
+    font-size: 18px;
+    border-radius: 6px;
+    border: none;
 }
 
+.quantity {
+    display: none;
+    margin-top: 12px;
+}
 
-.calender{
-    border-radius: 10px;
+.calender {
+    width: 100%;
     color: white;
-    background-color: black;
-    opacity: .6;
-    box-shadow: 0 0 30px #222222;
-    overflow: hidden;
-    width: 300px;
-    padding: 20px
-    
 }
-
 
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px;
+    padding: 10px 0;
 }
 
-
-.btn {
+.nav-btn {
+    width: 32px;
+    height: 32px;
+    line-height: 28px;
+    font-size: 24px;
+    text-align: center;
+    border-radius: 50%;
     cursor: pointer;
+    user-select: none;
 }
 
+.nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
 
 #month-year {
-    font-style: bold;
+    font-weight: bold;
     font-size: 20px;
 }
 
-
-.weekdays, .days{
+.weekdays, .days {
     display: flex;
     flex-wrap: wrap;
 }
 
-
-.days{
-    height: 200px;
+.days {
+    min-height: 240px;
+    align-content: flex-start;
 }
-
 
 .weekdays div, .days div {
     width: 14.28%;
@@ -214,51 +146,24 @@ body {
     border-radius: 5px;
 }
 
+.days div {
+    cursor: pointer;
+}
+
+.days div:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.days div.today {
+    border: 1px solid white;
+}
 
 .days div.selected {
     background-color: red;
     color: white;
 }
 
-
-.days div.selected{
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-
-.days div{
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-
-.days div:hover{
-    background-color: white;
-    color: red;
-}
-
-
-#selected-date-message{
-    margin-top: 5px;
-    font-size: 18px;
+#selected-date-message {
+    min-height: 24px;
     font-weight: bold;
-    text-align: center;
-}
-
-
-#numOfGuest {
-    background-color: black;
-    opacity: .6;
-    border-radius: 30%;
-    width: 320px;
-    height: 320px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    float: right;
-    position: relative;
-    right: 150px;
-    top: 200px;
 }

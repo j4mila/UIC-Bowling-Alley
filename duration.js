@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', function(){
     const daysContainer = document.getElementById('days');
     const prevButton = document.getElementById('prev');
     const nextButton = document.getElementById('next');
+    const selectedDateMessage = document.getElementById('selected-date-message');
 
 
     const months = [
@@ -36,9 +37,9 @@ document.addEventListener('DOMContentLoaded', function(){
                 dayDiv.classList.add('today');
             }
             dayDiv.addEventListener('click', function(){
-                document.querySelectorAll('.day').forEach(cell => cell.classList.remove('selected'));
+                daysContainer.querySelectorAll('div').forEach(cell => cell.classList.remove('selected'));
                 dayDiv.classList.add('selected');
-                selectedDateMessage.textContent = 'The date selected is ${month +1}/${day]/{year}';
+                selectedDateMessage.textContent = `The date selected is ${month + 1}/${day}/${year}`;
                 console.log(`Selected date: ${months[month]} ${day}, ${year}`);
             });
             daysContainer.appendChild(dayDiv);

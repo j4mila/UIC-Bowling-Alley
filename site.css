@@ -1,0 +1,234 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+/* Dining pages: centered translucent circle over the background photo */
+body.dining {
+    background: url('background.png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.circle {
+    width: min(640px, 92vmin);
+    min-height: min(640px, 92vmin);
+    padding: 40px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.circle h1 {
+    margin: 0 0 24px;
+    font-size: clamp(28px, 5vmin, 50px);
+}
+
+.circle ul {
+    margin: 0;
+    padding: 0;
+    list-style-position: inside;
+    text-align: left;
+    font-size: 20px;
+}
+
+.circle li {
+    margin-bottom: 10px;
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.menu-links a,
+.circle button {
+    display: inline-block;
+    border: none;
+    background-color: navy;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.menu-links a {
+    width: 300px;
+    line-height: 90px;
+    border-radius: 80px;
+    font-size: 30px;
+}
+
+.circle button {
+    width: 170px;
+    height: 80px;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.menu-links a:hover,
+.circle button:hover {
+    background-color: rgb(197, 0, 0);
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.circle .payment-button {
+    margin-top: 8px;
+    border-radius: 20px;
+    background-color: red;
+}
+
+.circle .payment-button:hover {
+    background-color: green;
+}
+
+/* Restaurant menu pages: menu image beside the meal picker */
+body.menu-page {
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.menu-page h1 {
+    margin: 0 0 16px;
+}
+
+.menu-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    width: 100%;
+}
+
+.menu-layout img {
+    width: min(700px, 100%);
+    height: auto;
+}
+
+.meal-selection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.meal-selection label,
+.meal-selection select {
+    font-size: 1.5em;
+}
+
+.meal-selection select {
+    padding: 10px;
+}
+
+/* Payment pages */
+body.payment {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 24px;
+    background-color: #f4f4f4;
+}
+
+.payment-card {
+    width: min(460px, 100%);
+    padding: 32px;
+    border-radius: 16px;
+    background-color: white;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.payment-card h1 {
+    margin: 0 0 16px;
+}
+
+.payment-card h3 {
+    margin: 18px 0 6px;
+}
+
+.payment-card input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #999;
+    border-radius: 6px;
+}
+
+.card-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.card-logos img {
+    height: 40px;
+    width: auto;
+}
+
+.payment-card .submit-btn,
+.payment-options button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.payment-card .submit-btn {
+    margin-top: 24px;
+    width: 100%;
+    background-color: rgb(65, 223, 223);
+    color: black;
+    border-radius: 8px;
+}
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.payment-options a {
+    display: block;
+}
+
+.payment-options button {
+    width: 100%;
+    background-color: rgb(238, 30, 30);
+    color: white;
+}
