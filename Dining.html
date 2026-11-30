@@ -3,16 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dining Hall Hours</title>
+    <title>Dining Hall Hours | Millennium Lanes</title>
     <link rel="stylesheet" href="site.css">
 </head>
-<body class="dining">
-    <div class="circle">
-        <h1>Dining Hall Hours</h1>
-        <ul>
-            <li>Monday - Friday: 10am - 10pm</li>
-            <li>Saturday - Sunday: Noon - 10pm</li>
-        </ul>
-    </div>
+<body>
+    <header class="site-header">
+        <a class="brand" href="homepage.html"><img src="UIC.png" alt="University of Illinois Chicago, home"></a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="Duration Page.html">Reserve</a>
+            <a href="DiningAndRestaurant.html" aria-current="page">Dining</a>
+        </nav>
+    </header>
+
+    <main class="shell narrow">
+        <a class="back" href="DiningAndRestaurant.html">&larr; Dining</a>
+        <section class="page-title">
+            <h1>Dining Hall <em>Hours</em></h1>
+        </section>
+
+        <section class="card">
+            <dl class="hours">
+                <div><dt>Monday &ndash; Friday</dt><dd>10am &ndash; 10pm</dd></div>
+                <div><dt>Saturday &ndash; Sunday</dt><dd>Noon &ndash; 10pm</dd></div>
+            </dl>
+        </section>
+    </main>
 </body>
 </html>

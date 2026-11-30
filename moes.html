@@ -3,25 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moe's</title>
+    <title>Moe's | Millennium Lanes</title>
     <link rel="stylesheet" href="site.css">
 </head>
-<body class="menu-page">
-    <h1>Moe's</h1>
-    <div class="menu-layout">
-        <img src="https://restaurantmenuguide.wordpress.com/wp-content/uploads/2010/12/27680-moes-southwest-grill-5x11-5-4-13.jpg" alt="Moe's Menu">
+<body>
+    <header class="site-header">
+        <a class="brand" href="homepage.html"><img src="UIC.png" alt="University of Illinois Chicago, home"></a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="Duration Page.html">Reserve</a>
+            <a href="DiningAndRestaurant.html" aria-current="page">Dining</a>
+        </nav>
+    </header>
 
-        <div class="meal-selection">
-            <label for="meal-selection">Pick your meal:</label>
-            <select id="meal-selection">
-                <option value="" disabled selected>Select a meal</option>
-                <option value="1">Burritos</option>
-                <option value="2">Kids Menu</option>
-                <option value="3">Salads</option>
-                <option value="4">Chips and salsa</option>
-                <option value="5">Moe Mondays</option>
-            </select>
+    <main class="shell">
+        <a class="back" href="restaurant.html">&larr; Restaurants</a>
+        <section class="page-title">
+            <h1><em>Moe's</em></h1>
+        </section>
+
+        <div class="menu-layout">
+            <figure class="menu-figure">
+                <img src="https://restaurantmenuguide.wordpress.com/wp-content/uploads/2010/12/27680-moes-southwest-grill-5x11-5-4-13.jpg" alt="Moe's Menu" onerror="this.parentElement.classList.add('missing')">
+                <figcaption>The menu image could not be loaded right now.</figcaption>
+            </figure>
+
+            <section class="card">
+                <label for="meal-selection">Pick your meal:</label>
+                <select id="meal-selection">
+                    <option value="" disabled selected>Select a meal</option>
+                    <option value="1">Burritos</option>
+                    <option value="2">Kids Menu</option>
+                    <option value="3">Salads</option>
+                    <option value="4">Chips and salsa</option>
+                    <option value="5">Moe Mondays</option>
+                </select>
+            </section>
         </div>
-    </div>
+    </main>
 </body>
 </html>

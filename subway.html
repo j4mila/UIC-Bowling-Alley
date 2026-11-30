@@ -3,25 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Subway</title>
+    <title>Subway | Millennium Lanes</title>
     <link rel="stylesheet" href="site.css">
 </head>
-<body class="menu-page">
-    <h1>Subway</h1>
-    <div class="menu-layout">
-        <img src="subwayM.jpg" alt="Subway Menu">
+<body>
+    <header class="site-header">
+        <a class="brand" href="homepage.html"><img src="UIC.png" alt="University of Illinois Chicago, home"></a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="Duration Page.html">Reserve</a>
+            <a href="DiningAndRestaurant.html" aria-current="page">Dining</a>
+        </nav>
+    </header>
 
-        <div class="meal-selection">
-            <label for="meal-selection">Pick your meal:</label>
-            <select id="meal-selection">
-                <option value="" disabled selected>Select a meal</option>
-                <option value="1">Sub Sandwich</option>
-                <option value="2">Wraps</option>
-                <option value="3">Salads</option>
-                <option value="4">Cookies</option>
-                <option value="5">Drinks</option>
-            </select>
+    <main class="shell">
+        <a class="back" href="restaurant.html">&larr; Restaurants</a>
+        <section class="page-title">
+            <h1><em>Subway</em></h1>
+        </section>
+
+        <div class="menu-layout">
+            <figure class="menu-figure">
+                <img src="subwayM.jpg" alt="Subway Menu" onerror="this.parentElement.classList.add('missing')">
+                <figcaption>The menu image could not be loaded right now.</figcaption>
+            </figure>
+
+            <section class="card">
+                <label for="meal-selection">Pick your meal:</label>
+                <select id="meal-selection">
+                    <option value="" disabled selected>Select a meal</option>
+                    <option value="1">Sub Sandwich</option>
+                    <option value="2">Wraps</option>
+                    <option value="3">Salads</option>
+                    <option value="4">Cookies</option>
+                    <option value="5">Drinks</option>
+                </select>
+            </section>
         </div>
-    </div>
+    </main>
 </body>
 </html>

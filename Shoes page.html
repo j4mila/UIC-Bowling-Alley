@@ -3,34 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bowling Shoes</title>
-    <link rel="stylesheet" href="duration.css">
+    <title>Bowling shoes | Millennium Lanes</title>
+    <link rel="stylesheet" href="site.css">
 </head>
 <body>
-    <div class="page">
-    <div class="card">
-        <h1>SHOE RENTAL</h1>
-        <p id="message"></p> <!-- Message will be shown here -->
+    <header class="site-header">
+        <a class="brand" href="homepage.html"><img src="UIC.png" alt="University of Illinois Chicago, home"></a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="Duration Page.html" aria-current="page">Reserve</a>
+            <a href="DiningAndRestaurant.html">Dining</a>
+        </nav>
+    </header>
 
-        <!-- Button options instead of dropdown -->
-        <label>Would you like to rent bowling shoes?</label>
-        <label>Cost per pair: $4.00</label>
-        <div class="button-container">
-            <button class="btn" onclick="selectOption('yes', this)">Yes</button>
-            <button class="btn" onclick="selectOption('no', this)">No</button>
-        </div>
+    <main class="shell narrow">
+        <ol class="steps" aria-label="Reservation progress">
+            <li class="done"><span>Reserve</span></li>
+            <li class="current" aria-current="step"><span>Shoes</span></li>
+            <li><span>Payment</span></li>
+            <li><span>Confirmed</span></li>
+        </ol>
 
-        <!-- Hiding quantity options -->
-        <div id="quantity" class="quantity">
-            <label for="shoeCount">Quantity: </label>
-            <select id="shoeCount"></select> <!-- Options will be added dynamically -->
-            <p id="totalAmount"></p> <!-- Total Amount Display -->
-        </div>
+        <section class="page-title">
+            <span class="eyebrow">Step 2 &middot; Shoes</span>
+            <h1>Need <em>shoes</em>?</h1>
+            <p>Add bowling shoes to your reservation.</p>
+        </section>
 
-        <!-- Continue Button -->
-        <button id="continueButton"onclick="selectOption('continue', this)">Continue</button>
-    </div>
-    </div>
+        <section class="card">
+            <h2>Shoe rental</h2>
+            <p class="hint">Would you like to rent bowling shoes?</p>
+            <p class="price">Cost per pair: $4.00</p>
+
+            <div class="choices">
+                <button type="button" class="choice" aria-pressed="false" onclick="selectOption('yes', this)">Yes</button>
+                <button type="button" class="choice" aria-pressed="false" onclick="selectOption('no', this)">No</button>
+            </div>
+
+            <p id="message" class="status" aria-live="polite"></p>
+
+            <div id="quantity" class="quantity">
+                <label for="shoeCount">Quantity</label>
+                <select id="shoeCount"></select>
+                <p id="totalAmount" class="total-line"></p>
+            </div>
+
+            <div class="card-foot">
+                <button type="button" id="continueButton" class="btn primary block" onclick="selectOption('continue', this)" disabled>Continue</button>
+            </div>
+        </section>
+    </main>
 
     <script>
         const PRICE_PER_PAIR = 4.00;
@@ -45,15 +66,17 @@
 
             if (choice !== 'continue') {
                 rentShoes = choice === 'yes';
-                document.querySelectorAll('.button-container .btn').forEach(btn => btn.classList.remove('active'));
-                button.classList.add('active');
-                continueButton.style.display = 'block';
+                document.querySelectorAll('.choices .choice').forEach(btn => {
+                    btn.classList.toggle('active', btn === button);
+                    btn.setAttribute('aria-pressed', btn === button);
+                });
+                continueButton.disabled = false;
             }
 
             if (choice === 'yes') {
                 message.textContent = "You have selected to rent bowling shoes.";
 
-                // Show the extra options section
+                // Show the quantity picker
                 quantity.style.display = 'block';
 
                 // Clear previous options and populate new ones (1 to 12)
@@ -71,7 +94,7 @@
             } else if (choice === 'no') {
                 message.textContent = "You have decided not to rent bowling shoes.";
 
-                // Hide extra options but keep the continue button visible
+                // Hide the quantity picker but keep Continue enabled
                 quantity.style.display = 'none';
                 totalAmount.textContent = '';
             } else if (choice === 'continue') {

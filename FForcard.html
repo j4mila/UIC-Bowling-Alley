@@ -1,19 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>UIC Bowling Alley Payment</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select payment type | Millennium Lanes</title>
     <link rel="stylesheet" href="site.css">
 </head>
-<body class="payment">
-    <div class="payment-card">
-        <h1>Select Payment Type</h1>
-        <p>FLAMES FLAMES * CARD</p>
-        <div class="payment-options">
-            <a href="PayWithFlames.html"><button>Flames Flares</button></a>
-            <a href="PayWithCard.html"><button>Card</button></a>
+<body>
+    <header class="site-header">
+        <a class="brand" href="homepage.html"><img src="UIC.png" alt="University of Illinois Chicago, home"></a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="Duration Page.html">Reserve</a>
+            <a href="DiningAndRestaurant.html" aria-current="page">Dining</a>
+        </nav>
+    </header>
+
+    <main class="shell medium">
+        <a class="back" href="restaurant.html">&larr; Restaurants</a>
+        <section class="page-title">
+            <h1>Select <em>payment type</em></h1>
+            <p>How would you like to pay?</p>
+        </section>
+
+        <div class="tiles">
+            <a class="tile" href="PayWithFlames.html">
+                <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.500 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .500 1.500 1 2 2 2 0-3-1-5 1-8z"/></svg></span>
+                <h2>Flames Fare</h2>
+                <p>Pay with your UIN</p>
+                <span class="more">Continue &rarr;</span>
+            </a>
+            <a class="tile" href="PayWithCard.html">
+                <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+                <h2>Card</h2>
+                <p>Credit or debit card</p>
+                <span class="more">Continue &rarr;</span>
+            </a>
         </div>
-    </div>
+    </main>
 </body>
 </html>

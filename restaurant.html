@@ -3,22 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurants</title>
+    <title>Restaurants | Millennium Lanes</title>
     <link rel="stylesheet" href="site.css">
 </head>
-<body class="dining">
-    <div class="circle">
-        <h1>Restaurants</h1>
-        <div class="button-row">
-            <a href="Chick-fil-a.html"><button>Chick-fil-A</button></a>
-            <a href="PandaExpress.html"><button>Panda Express</button></a>
-            <a href="moes.html"><button>Moe's</button></a>
+<body>
+    <header class="site-header">
+        <a class="brand" href="homepage.html"><img src="UIC.png" alt="University of Illinois Chicago, home"></a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="Duration Page.html">Reserve</a>
+            <a href="DiningAndRestaurant.html" aria-current="page">Dining</a>
+        </nav>
+    </header>
+
+    <main class="shell">
+        <a class="back" href="DiningAndRestaurant.html">&larr; Dining</a>
+        <section class="page-title">
+            <h1>Our <em>restaurants</em></h1>
+            <p>Pick a restaurant to see its menu.</p>
+        </section>
+
+        <div class="tiles centered">
+            <a class="tile" href="Chick-fil-a.html">
+                <h2>Chick-fil-A</h2>
+                <p>Chicken</p>
+                <span class="more">View menu &rarr;</span>
+            </a>
+            <a class="tile" href="PandaExpress.html">
+                <h2>Panda Express</h2>
+                <p>Chinese</p>
+                <span class="more">View menu &rarr;</span>
+            </a>
+            <a class="tile" href="moes.html">
+                <h2>Moe's</h2>
+                <p>Southwest</p>
+                <span class="more">View menu &rarr;</span>
+            </a>
+            <a class="tile" href="subway.html">
+                <h2>Subway</h2>
+                <p>Sandwiches</p>
+                <span class="more">View menu &rarr;</span>
+            </a>
+            <a class="tile" href="HalalShack.html">
+                <h2>Halal Shack</h2>
+                <p>Halal</p>
+                <span class="more">View menu &rarr;</span>
+            </a>
         </div>
-        <div class="button-row">
-            <a href="subway.html"><button>Subway</button></a>
-            <a href="HalalShack.html"><button>Halal Shack</button></a>
+
+        <div class="page-action">
+            <a class="btn primary" href="FForcard.html">Continue to payment</a>
         </div>
-        <a href="FForcard.html"><button class="payment-button">Payment</button></a>
-    </div>
+    </main>
 </body>
 </html>

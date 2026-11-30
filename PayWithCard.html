@@ -1,40 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>UIC Bowling Alley Payment</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay by card | Millennium Lanes</title>
     <link rel="stylesheet" href="site.css">
 </head>
-<body class="payment" data-pay="card">
-    <div class="payment-card">
-        <h1>Payment</h1>
-        <div id="order-summary" class="order-summary"></div>
-        <div class="card-logos">
-            <img src="https://static-00.iconduck.com/assets.00/visa-icon-2048x1286-fhy0jwfc.png" alt="Visa">
-            <img src="https://i.pinimg.com/originals/dc/aa/7f/dcaa7faba74f565af7efbf1135c2e144.png" alt="Chase">
-            <img src="https://th.bing.com/th/id/OIP._BN0_WvftEazqkDx3BXUQAHaEv?w=310&h=199&c=7&r=0&o=5&pid=1.7" alt="Discover">
-            <img src="https://iconape.com/wp-content/uploads/1/12/Apple-Pay-Logo-0%D9%A4.png" alt="Apple Pay">
+<body data-pay="card">
+    <header class="site-header">
+        <a class="brand" href="homepage.html"><img src="UIC.png" alt="University of Illinois Chicago, home"></a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="Duration Page.html">Reserve</a>
+            <a href="DiningAndRestaurant.html" aria-current="page">Dining</a>
+        </nav>
+    </header>
+
+    <main class="shell medium">
+        <a class="back" href="FForcard.html">&larr; Payment type</a>
+        <section class="page-title">
+            <h1>Pay by <em>card</em></h1>
+        </section>
+
+        <div class="checkout">
+            <section class="card summary">
+                <h2>Order summary</h2>
+                <div id="order-summary"></div>
+            </section>
+
+            <section class="card">
+                <div class="chips" aria-label="Accepted payment methods">
+                    <span class="chip">Visa</span>
+                    <span class="chip">Chase</span>
+                    <span class="chip">Discover</span>
+                    <span class="chip">Apple Pay</span>
+                </div>
+
+                <form id="payment-form" novalidate>
+                    <label for="cardName">Cardholder's name</label>
+                    <input type="text" id="cardName" name="cardName" placeholder="Enter name on the card" autocomplete="off">
+
+                    <label for="cardNumber">Card number</label>
+                    <input type="text" id="cardNumber" name="cardNumber" placeholder="---- ---- ---- ----" inputmode="numeric" autocomplete="off">
+
+                    <div class="row">
+                        <div>
+                            <label for="expiry">Expiry date</label>
+                            <input type="text" id="expiry" name="expiry" placeholder="MM/YYYY" autocomplete="off">
+                        </div>
+                        <div>
+                            <label for="cvv">CVV</label>
+                            <input type="password" id="cvv" name="cvv" placeholder="Code" inputmode="numeric" maxlength="4" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <p id="payment-error" class="error" role="alert"></p>
+                    <button type="submit" class="btn primary block">Pay now</button>
+                </form>
+                <p class="demo-note">Demo only. No real payment is processed.</p>
+            </section>
         </div>
+    </main>
 
-        <form id="payment-form" novalidate>
-            <h3>CARDHOLDER'S NAME</h3>
-            <input type="text" id="cardName" name="cardName" placeholder="Enter name on the card" autocomplete="off">
-
-            <h3>CARD NUMBER</h3>
-            <input type="text" id="cardNumber" name="cardNumber" placeholder="---- ---- ---- ----" inputmode="numeric" autocomplete="off">
-
-            <h3>Expiry Date</h3>
-            <input type="text" id="expiry" name="expiry" placeholder="Mm/yyyy" autocomplete="off">
-
-            <h3>CVV</h3>
-            <input type="password" id="cvv" name="cvv" placeholder="Code" inputmode="numeric" maxlength="4" autocomplete="off">
-
-            <p id="payment-error" class="error" role="alert"></p>
-            <button type="submit" class="submit-btn">ENTER</button>
-        </form>
-        <p class="demo-note">Demo only. No real payment is processed.</p>
-    </div>
     <script src="payment.js"></script>
 </body>
 </html>

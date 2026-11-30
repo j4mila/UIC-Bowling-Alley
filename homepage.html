@@ -1,37 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="homepage.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UIC Bowling Alley</title>
+    <title>Millennium Lanes | UIC Bowling Alley</title>
+    <link rel="stylesheet" href="site.css">
 </head>
-<body>
-    <div id="uiclogo"></div>
-    <div id="millenniumLanes">
-        <h1 id="head">*MILLENNIUM LANES*</h1>
-    </div>
-    <div class="info">
-            <h1>Student Center East</h1>
-            <h2>750 S. Halsted</h2>
-            <h3>Chicago,</h3>
-            <h4>Illinois,</h4>
-            <h5>60607.</h5>
-    </div>
-    <div id="reserveBtn">
-        <button class="btn1" onclick="introOption('reserve', this)">Reserve</button>
-        <button class="btn2" onclick="introOption('dining', this)">Dining</button>
-    </div>
+<body class="home">
+    <header class="site-header">
+        <a class="brand" href="homepage.html"><img src="UIC.png" alt="University of Illinois Chicago"></a>
+        <span class="tag">Student Center East</span>
+    </header>
 
-    <script> 
-    function introOption(choice, button) {
-        if (choice === 'reserve') {
-            window.location.href = "Duration Page.html";
-        } else if (choice === 'dining') {
-            window.location.href ="DiningAndRestaurant.html";
-        }
-    }
-    </script>
-        
+    <main class="hero">
+        <div class="eyebrow">UIC Bowling Alley</div>
+        <h1>Millennium <em>Lanes</em></h1>
+        <p class="tagline">Need a study break? Date idea? Book a lane, rent shoes, and grab a bite, all in a few clicks.</p>
+        <div class="actions">
+            <a class="btn primary" href="Duration Page.html">Reserve a lane</a>
+            <a class="btn ghost" href="DiningAndRestaurant.html">Dining</a>
+        </div>
+        <div class="info">
+            <strong>Student Center East</strong>
+            750 S. Halsted, Chicago, Illinois 60607
+        </div>
+    </main>
 </body>
 </html>

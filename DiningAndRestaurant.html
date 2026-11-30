@@ -3,15 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dining</title>
+    <title>Dining | Millennium Lanes</title>
     <link rel="stylesheet" href="site.css">
 </head>
-<body class="dining">
-    <div class="circle">
-        <nav class="menu-links">
-            <a href="Dining.html">Dining Hall</a>
-            <a href="restaurant.html">Restaurant</a>
+<body>
+    <header class="site-header">
+        <a class="brand" href="homepage.html"><img src="UIC.png" alt="University of Illinois Chicago, home"></a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="Duration Page.html">Reserve</a>
+            <a href="DiningAndRestaurant.html" aria-current="page">Dining</a>
         </nav>
-    </div>
+    </header>
+
+    <main class="shell medium">
+        <section class="page-title">
+            <span class="eyebrow">Student Center East</span>
+            <h1>Grab a <em>bite</em></h1>
+            <p>Check the dining hall hours or pick from our restaurants.</p>
+        </section>
+
+        <div class="tiles">
+            <a class="tile" href="Dining.html">
+                <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <h2>Dining Hall</h2>
+                <p>Hours and availability</p>
+                <span class="more">View hours &rarr;</span>
+            </a>
+            <a class="tile" href="restaurant.html">
+                <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.500 1.500-3 4.500-3 7h3"/></svg></span>
+                <h2>Restaurants</h2>
+                <p>Five places to eat</p>
+                <span class="more">Browse menus &rarr;</span>
+            </a>
+        </div>
+    </main>
 </body>
 </html>
