@@ -53,5 +53,16 @@ This is a static HTML/CSS/JavaScript site, so there is nothing to install or bui
    - Or use the VS Code "Live Server" extension.
 3. If `index.html` doesn't show the main page, open `homepage.html`.
 
-## Try it out
+## Rough Draft Figma (Outdated):
  www.figma.com
+
+ <img width="1710" height="1112" alt="Screenshot 2026-11-29 at 9 47 45 PM" src="https://github.com/user-attachments/assets/3fc48d3b-fcdf-491e-ba27-093652fa0e6b" />
+
+ <img width="1710" height="1112" alt="Screenshot 2026-11-29 at 9 48 21 PM" src="https://github.com/user-attachments/assets/c20a81d8-c926-45e8-885a-0cfb46ba693e" />
+
+<img width="1710" height="1112" alt="Screenshot 2026-11-29 at 9 48 40 PM" src="https://github.com/user-attachments/assets/d9ff1fc4-6283-4f8f-a1e4-7f14a82f5804" />
+
+<img width="1710" height="1112" alt="Screenshot 2026-11-29 at 9 49 07 PM" src="https://github.com/user-attachments/assets/17f26f17-970d-475c-842a-952f1333bef5" />
+
+<img width="1710" height="1112" alt="Screenshot 2026-11-29 at 9 49 15 PM" src="https://github.com/user-attachments/assets/8a4c2b71-8a85-4322-92da-360e2ac4f1e0" />
+
